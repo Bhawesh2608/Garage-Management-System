@@ -56,3 +56,31 @@ class Part:
         self.stock = stock
 
     # TODO: use(qty), restock(qty), to_dict, from_dict
+
+    def use(self, qty: int):
+        if qty <= 0:
+            raise GarageError("Quantity to use must be greater than 0.")
+
+        if qty > self.stock:
+            raise GarageError(f"Insufficient stock for {self.name}.\n Availabel: {self.stock:}, requested: {qty}")
+
+    def restock(self, qty: int):
+        if qty <= 0:
+            raise GarageError("Restock quantity must be greater than 0.")
+
+        self.stock += qty
+
+    def to_dict(self) -> dict:
+        return {
+            "name": self.name,
+            "price": self.price,
+            "stock": self.stock
+        }
+    @classmethod
+    def from_dict(cls, data: dict) -> "Parts":
+        return cls(
+            name = data["name"],
+            price = data["price"],
+            stock = data["stock"]
+        )
+
