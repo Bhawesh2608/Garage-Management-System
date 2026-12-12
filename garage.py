@@ -2,6 +2,9 @@
 from helpers import clean_reg, load_data, save_data
 from models import GarageError, Vehicle
 
+from helpers import clean_reg, load_data, save_data
+from models import GarageError, Vehicle, Part
+
 
 class Garage:
     def __init__(self, path="garage_data.json"):
@@ -9,14 +12,16 @@ class Garage:
         data = load_data(path)
         self.vehicles = {v["reg_no"]: Vehicle.from_dict(v) for v in data["vehicles"]}
         self.jobs = {}    # TODO: load job cards
-        self.parts = {}   # TODO: load parts
+        self.parts = {
+            p["name"]:Part.from_dict(p) for p in data.get("parts",[])
+        }  
 
     def save(self):
         # TODO: also save jobs and parts
         save_data(self.path, {
             "vehicles": [v.to_dict() for v in self.vehicles.values()],
             "jobs": [],
-            "parts": [],
+            "parts": [p.to_dict() for p in self.parts.values()],
         })
 
     # --- worked example ---
@@ -49,3 +54,9 @@ class Garage:
 
     def service_history(self, reg_no):
         raise NotImplementedError
+
+    def add_part(self, name, price, stock):
+        part = Part(name, price, stock)
+        self.parts[name] = part 
+        self.save()
+        return  part

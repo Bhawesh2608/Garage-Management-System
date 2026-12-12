@@ -1,0 +1,16 @@
+{
+    "vehicles": [],
+    "jobs": [],
+    "parts": [
+        {
+            "name": "Oil Filter",
+            "price": 12.5,
+            "stock": 7
+        },
+        {
+            "name": "Brake Pads",
+            "price": 45.0,
+            "stock": 2
+        }
+    ]
+}
