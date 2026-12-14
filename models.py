@@ -47,6 +47,17 @@ class JobCard:
         raise NotImplementedError
 
     # TODO: write to_dict and from_dict (see Vehicle)
+    def to_dict(self):
+        return self.__dict__.copy()
+
+    @classmethod
+    def from_dict(cls, data):
+        job = cls(data["job_id"], data["reg_no"], data["problem"])
+        job.status = data["status"]
+        job.created = data["created"]
+        job.parts_used = data["parts_used"]
+        job.labour = data["labour"]
+        return job
 
 
 class Part:

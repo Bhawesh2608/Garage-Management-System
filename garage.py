@@ -5,13 +5,16 @@ from models import GarageError, Vehicle
 from helpers import clean_reg, load_data, save_data
 from models import GarageError, Vehicle, Part
 
+from helpers import clean_reg, load_data, save_data
+from models import GarageError, Vehicle, Part, JobCard
+
 
 class Garage:
     def __init__(self, path="garage_data.json"):
         self.path = path
         data = load_data(path)
         self.vehicles = {v["reg_no"]: Vehicle.from_dict(v) for v in data["vehicles"]}
-        self.jobs = {}    # TODO: load job cards
+        self.jobs = {j["job_id"]: JobCard.from_dict(j) for j in data.get("jobs", [])}
         self.parts = {
             p["name"]:Part.from_dict(p) for p in data.get("parts",[])
         }  
@@ -20,7 +23,7 @@ class Garage:
         # TODO: also save jobs and parts
         save_data(self.path, {
             "vehicles": [v.to_dict() for v in self.vehicles.values()],
-            "jobs": [],
+            "jobs": [j.to_dict() for j in self.jobs.values()],
             "parts": [p.to_dict() for p in self.parts.values()],
         })
 
@@ -41,7 +44,12 @@ class Garage:
 
     # --- your turn ---
     def open_job(self, reg_no, problem):
-        raise NotImplementedError
+        vehicle = self.find_vehicle(reg_no)  # Raises GarageError if car is unknown
+        new_id = max(self.jobs.keys(), default=0) + 1
+        job = JobCard(new_id, vehicle.reg_no, problem)
+        self.jobs[new_id] = job
+        self.save()
+        return job
 
     def update_status(self, job_id):
         raise NotImplementedError

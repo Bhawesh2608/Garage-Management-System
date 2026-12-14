@@ -1,16 +1,37 @@
 {
-    "vehicles": [],
-    "jobs": [],
-    "parts": [
+    "vehicles": [
         {
-            "name": "Oil Filter",
-            "price": 12.5,
-            "stock": 7
+            "reg_no": "RJ14AB1234",
+            "model": "Swift",
+            "owner": "Aarav",
+            "phone": "9876543210"
+        }
+    ],
+    "jobs": [
+        {
+            "job_id": 1,
+            "reg_no": "RJ14AB1234",
+            "problem": "Oil leak",
+            "status": "In Repair",
+            "created": "2026-12-13 13:12",
+            "parts_used": [
+                {
+                    "name": "Oil Filter",
+                    "qty": 1,
+                    "price": 12.5
+                }
+            ],
+            "labour": 500
         },
         {
-            "name": "Brake Pads",
-            "price": 45.0,
-            "stock": 2
+            "job_id": 2,
+            "reg_no": "RJ14AB1234",
+            "problem": "Wheel alignment",
+            "status": "Received",
+            "created": "2026-12-13 13:12",
+            "parts_used": [],
+            "labour": 0
         }
-    ]
+    ],
+    "parts": []
 }
