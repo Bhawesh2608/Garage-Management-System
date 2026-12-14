@@ -96,7 +96,8 @@ class Garage:
 
 
     def service_history(self, reg_no):
-        raise NotImplementedError
+        vehicle = self.find_vehicle(reg_no)
+        return [job for job in self.jobs.values() if job.reg_no == vehicle.reg_no]
 
     def add_part(self, name, price, stock):
         part = Part(name, price, stock)

@@ -50,7 +50,6 @@ class JobCard:
        parts_cost = sum(item['qty'] * item['price'] for item in self.parts_used)
        return parts_cost + self.labour
 
-    # TODO: write to_dict and from_dict (see Vehicle)
     def to_dict(self):
         return self.__dict__.copy()
 
