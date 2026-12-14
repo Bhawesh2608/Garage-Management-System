@@ -51,8 +51,14 @@ class Garage:
         return job
 
     def update_status(self, job_id):
-        raise NotImplementedError
+        if job_id not in self.jobs:
+            raise GarageError("Job not found")
 
+        job = self.jobs[job_id]
+        job.next_status()
+        self.save()
+        return job
+    
     def add_part_to_job(self, job_id, part_name, qty):
         raise NotImplementedError
 
