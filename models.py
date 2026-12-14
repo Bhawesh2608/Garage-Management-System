@@ -39,12 +39,16 @@ class JobCard:
         self.labour = 0
 
     def next_status(self):
-        # TODO: move one step along STATUSES; raise GarageError if Delivered
-        raise NotImplementedError
+        idx = STATUSES.index(self.status)
+
+        if idx == len(STATUSES) - 1:
+            raise GarageError("Job is already Delivered")
+
+        self.status = STATUSES[idx + 1]
 
     def total(self):
-        # TODO: parts cost + labour
-        raise NotImplementedError
+       parts_cost = sum(item['qty'] * item['price'] for item in self.parts_used)
+       return parts_cost + self.labour
 
     # TODO: write to_dict and from_dict (see Vehicle)
     def to_dict(self):
@@ -66,6 +70,7 @@ class Part:
         self.price = price
         self.stock = stock
 
+    def use(self, qty: int):
         if qty <= 0:
             raise GarageError("Quantity to use must be greater than 0.")
 

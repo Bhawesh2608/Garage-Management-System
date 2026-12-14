@@ -58,12 +58,42 @@ class Garage:
         job.next_status()
         self.save()
         return job
-    
+
     def add_part_to_job(self, job_id, part_name, qty):
-        raise NotImplementedError
+        if job_id not in self.jobs:
+            raise GarageError("Job not found")
+
+        if part_name not in self.parts:
+            raise GarageError("Part not found")
+        
+        job = self.jobs[job_id]
+        part = self.parts[part_name]
+
+        part.use(qty)
+        job.parts_used.append(
+            {"name": part_name,
+             "qty": qty,
+             "price": part.price})
+
+        self.save()
+        return job
 
     def make_bill(self, job_id, labour):
-        raise NotImplementedError
+        if job_id not in self.jobs:
+            raise GarageError("Job not found.")
+
+        if labour < 0:
+            raise GarageError("Labour charge cannot be negative.")
+
+        job = self.jobs[job_id]
+
+        if job.status not in ("Ready", "Delivered"):
+            raise GarageError(f"Job must be Ready before billing (current status: {job.status})")
+
+        job.labour = labour
+        self.save()
+        return job
+
 
     def service_history(self, reg_no):
         raise NotImplementedError

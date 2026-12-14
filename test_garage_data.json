@@ -11,27 +11,24 @@
         {
             "job_id": 1,
             "reg_no": "RJ14AB1234",
-            "problem": "Oil leak",
-            "status": "In Repair",
-            "created": "2026-12-13 13:12",
+            "problem": "Regular service",
+            "status": "Ready",
+            "created": "2026-12-14 09:01",
             "parts_used": [
                 {
                     "name": "Oil Filter",
-                    "qty": 1,
-                    "price": 12.5
+                    "qty": 2,
+                    "price": 300
                 }
             ],
             "labour": 500
-        },
-        {
-            "job_id": 2,
-            "reg_no": "RJ14AB1234",
-            "problem": "Wheel alignment",
-            "status": "Received",
-            "created": "2026-12-13 13:12",
-            "parts_used": [],
-            "labour": 0
         }
     ],
-    "parts": []
+    "parts": [
+        {
+            "name": "Oil Filter",
+            "price": 300,
+            "stock": 3
+        }
+    ]
 }
