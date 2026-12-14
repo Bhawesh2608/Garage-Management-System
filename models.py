@@ -66,9 +66,6 @@ class Part:
         self.price = price
         self.stock = stock
 
-    # TODO: use(qty), restock(qty), to_dict, from_dict
-
-    def use(self, qty: int):
         if qty <= 0:
             raise GarageError("Quantity to use must be greater than 0.")
 

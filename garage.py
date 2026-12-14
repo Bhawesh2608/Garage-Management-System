@@ -20,7 +20,6 @@ class Garage:
         }  
 
     def save(self):
-        # TODO: also save jobs and parts
         save_data(self.path, {
             "vehicles": [v.to_dict() for v in self.vehicles.values()],
             "jobs": [j.to_dict() for j in self.jobs.values()],
